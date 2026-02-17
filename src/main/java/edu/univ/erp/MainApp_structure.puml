@@ -1,0 +1,688 @@
+@startuml
+
+/' diagram meta data start
+config=StructureConfiguration;
+{
+  "projectClassification": {
+    "searchMode": "OpenProject", // OpenProject, AllProjects
+    "includedProjects": "",
+    "pathEndKeywords": "*.impl",
+    "isClientPath": "",
+    "isClientName": "",
+    "isTestPath": "",
+    "isTestName": "",
+    "isMappingPath": "",
+    "isMappingName": "",
+    "isDataAccessPath": "",
+    "isDataAccessName": "",
+    "isDataStructurePath": "",
+    "isDataStructureName": "",
+    "isInterfaceStructuresPath": "",
+    "isInterfaceStructuresName": "",
+    "isEntryPointPath": "",
+    "isEntryPointName": "",
+    "treatFinalFieldsAsMandatory": false
+  },
+  "graphRestriction": {
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "removeByInheritance": "", // inheritance/annotation based filtering is done in a second step
+    "removeByAnnotation": "",
+    "removeByClassPackage": "", // cleanup the graph after inheritance/annotation based filtering is done
+    "removeByClassName": "",
+    "cutMappings": false,
+    "cutEnum": false,
+    "cutTests": true,
+    "cutClient": true,
+    "cutDataAccess": false,
+    "cutInterfaceStructures": false,
+    "cutDataStructures": false,
+    "cutGetterAndSetter": false,
+    "cutConstructors": false
+  },
+  "graphTraversal": {
+    "forwardDepth": 3,
+    "backwardDepth": 3,
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "hideMappings": false,
+    "hideDataStructures": false,
+    "hidePrivateMethods": true,
+    "hideInterfaceCalls": true, // indirection: implementation -> interface (is hidden) -> implementation
+    "onlyShowApplicationEntryPoints": false, // root node is included
+    "useMethodCallsForStructureDiagram": "ForwardOnly" // ForwardOnly, BothDirections, No
+  },
+  "details": {
+    "aggregation": "GroupByClass", // ByClass, GroupByClass, None
+    "showClassGenericTypes": true,
+    "showMethods": true,
+    "showMethodParameterNames": true,
+    "showMethodParameterTypes": true,
+    "showMethodReturnType": true,
+    "showPackageLevels": 2,
+    "showDetailedClassStructure": true
+  },
+  "rootClass": "edu.univ.erp.MainApp",
+  "extensionCallbackMethod": "" // qualified.class.name#methodName - signature: public static String method(String)
+}
+diagram meta data end '/
+
+
+
+digraph g {
+    rankdir="TB"
+    splines=polyline
+    
+
+'nodes 
+subgraph cluster_3594630 { 
+   	label=univ
+	labeljust=l
+	fillcolor="#ececec"
+	style=filled
+   
+   subgraph cluster_291956485 { 
+   	label=erp
+	labeljust=l
+	fillcolor="#d8d8d8"
+	style=filled
+   
+   AdminAssignInstructorPanel1116575024[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)AdminAssignInstructorPanel</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   adminApi: AdminApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   assignButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   clearButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   instructorCombo: JComboBox&lt;InstructorAssignmentOption&gt; [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   instructorIdField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   refreshInstructorsButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   sectionIdField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   statusLabel: JLabel [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ AdminAssignInstructorPanel()</TD></TR>
+<TR><TD ALIGN="LEFT" >- clearForm()</TD></TR>
+<TR><TD ALIGN="LEFT" >- loadInstructors()</TD></TR>
+<TR><TD ALIGN="LEFT" >- onAssign()</TD></TR>
+<TR><TD ALIGN="LEFT" >- resolveInstructorId(iidText: String): long</TD></TR>
+<TR><TD ALIGN="LEFT" >- setUiEnabled(enabled: boolean)</TD></TR>
+<TR><TD ALIGN="LEFT" >- syncInstructorIdField()</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+AdminCoursesPanel1116575024[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)AdminCoursesPanel</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   adminApi: AdminApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   clearButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   codeField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   coursesTable: JTable [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   createButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   creditsField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   deleteButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   dropDeadlineField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   regDeadlineField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   statusLabel: JLabel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   tableModel: DefaultTableModel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   titleField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   updateButton: JButton [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ AdminCoursesPanel()</TD></TR>
+<TR><TD ALIGN="LEFT" >- clearForm()</TD></TR>
+<TR><TD ALIGN="LEFT" >- isValidDate(text: String): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >- loadCourses()</TD></TR>
+<TR><TD ALIGN="LEFT" >- onCreate()</TD></TR>
+<TR><TD ALIGN="LEFT" >- onDelete()</TD></TR>
+<TR><TD ALIGN="LEFT" >- onTableSelectionChanged()</TD></TR>
+<TR><TD ALIGN="LEFT" >- onUpdate()</TD></TR>
+<TR><TD ALIGN="LEFT" >- parseDate(text: String): LocalDate</TD></TR>
+<TR><TD ALIGN="LEFT" >- selectRowByCode(code: String)</TD></TR>
+<TR><TD ALIGN="LEFT" >- setUiEnabled(enabled: boolean)</TD></TR>
+<TR><TD ALIGN="LEFT" >- validateInputs(code: String, title: String, creditsText: String): boolean</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+AdminDashboard1116575024[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)AdminDashboard</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ AdminDashboard()</TD></TR>
+<TR><TD ALIGN="LEFT" >- initUi()</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+AdminMaintenancePanel1116575024[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)AdminMaintenancePanel</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   adminApi: AdminApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   applyButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   bannerArea: JTextArea [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   maintenanceCheck: JCheckBox [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   refreshButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   statusLabel: JLabel [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ AdminMaintenancePanel()</TD></TR>
+<TR><TD ALIGN="LEFT" >- loadState()</TD></TR>
+<TR><TD ALIGN="LEFT" >- onApply()</TD></TR>
+<TR><TD ALIGN="LEFT" >- setUiEnabled(enabled: boolean)</TD></TR>
+<TR><TD ALIGN="LEFT" >- updateStatusLabel(on: boolean)</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+AdminSectionsPanel1116575024[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)AdminSectionsPanel</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   adminApi: AdminApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   capacityField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   clearButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   courseCodeField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   createButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   dayTimeField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   deleteButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   roomField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   sectionIdField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   sectionsTable: JTable [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   selectedSectionId: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   semesterField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   statusLabel: JLabel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   tableModel: DefaultTableModel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   updateButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   yearField: JTextField [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ AdminSectionsPanel()</TD></TR>
+<TR><TD ALIGN="LEFT" >- buildSectionFromForm(forUpdate: boolean): Section</TD></TR>
+<TR><TD ALIGN="LEFT" >- clearForm()</TD></TR>
+<TR><TD ALIGN="LEFT" >- loadSections()</TD></TR>
+<TR><TD ALIGN="LEFT" >- onCreate()</TD></TR>
+<TR><TD ALIGN="LEFT" >- onDelete()</TD></TR>
+<TR><TD ALIGN="LEFT" >- onTableSelectionChanged()</TD></TR>
+<TR><TD ALIGN="LEFT" >- onUpdate()</TD></TR>
+<TR><TD ALIGN="LEFT" >- reselectById(id: String)</TD></TR>
+<TR><TD ALIGN="LEFT" >- setUiEnabled(enabled: boolean)</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+AdminUsersPanel1116575024[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)AdminUsersPanel</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   adminApi: AdminApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   clearButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   confirmPasswordField: JPasswordField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   createButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   instructorDepartmentField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   instructorFieldsPanel: JPanel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   passwordField: JPasswordField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   resultArea: JTextArea [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   roleCombo: JComboBox&lt;String&gt; [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   statusLabel: JLabel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   studentFieldsPanel: JPanel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   studentProgramField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   studentRollField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   studentYearSpinner: JSpinner [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   usernameField: JTextField [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ AdminUsersPanel()</TD></TR>
+<TR><TD ALIGN="LEFT" >- buildInstructorFieldsPanel(): JPanel</TD></TR>
+<TR><TD ALIGN="LEFT" >- buildStudentFieldsPanel(): JPanel</TD></TR>
+<TR><TD ALIGN="LEFT" >- buildSuccessMessage(apiMessage: String, result: UserProvisioningResult): String</TD></TR>
+<TR><TD ALIGN="LEFT" >- clearForm()</TD></TR>
+<TR><TD ALIGN="LEFT" >- onCreateUser()</TD></TR>
+<TR><TD ALIGN="LEFT" >- setUiEnabled(enabled: boolean)</TD></TR>
+<TR><TD ALIGN="LEFT" >- updateRoleSpecificFields()</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+ApiResponse2011831078[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)ApiResponse&lt;T&gt;</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   data: T [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   message: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   success: boolean [1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >- ApiResponse()</TD></TR>
+<TR><TD ALIGN="LEFT" >+ error(message: String): ApiResponse&lt;T&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ fail(message: String): ApiResponse&lt;T&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ getData(): T</TD></TR>
+<TR><TD ALIGN="LEFT" >+ getMessage(): String</TD></TR>
+<TR><TD ALIGN="LEFT" >+ isSuccess(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >+ ok(data: T): ApiResponse&lt;T&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ ok(message: String, data: T): ApiResponse&lt;T&gt;</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+AuthApi1946454103[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)AuthApi</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   authService: AuthService [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ changePassword(oldPassword: String, newPassword: String): ApiResponse&lt;Void&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ login(username: String, password: String): ApiResponse&lt;UserAccount&gt;</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+AuthService2088931709[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)AuthService</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   authRepository: AuthRepository [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ changePassword(userId: long, oldPassword: String, newPassword: String): String</TD></TR>
+<TR><TD ALIGN="LEFT" >+ createUser(username: String, role: String, rawPassword: String): UserAccount</TD></TR>
+<TR><TD ALIGN="LEFT" >+ hashPassword(rawPassword: String): String</TD></TR>
+<TR><TD ALIGN="LEFT" >- isBlank(s: String): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >- isValidRole(role: String): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >+ login(username: String, password: String): UserAccount</TD></TR>
+<TR><TD ALIGN="LEFT" >+ logout()</TD></TR>
+<TR><TD ALIGN="LEFT" >- normalizeUsername(username: String): String</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+BaseFrame186666358[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)BaseFrame</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   maintenanceApi: MaintenanceApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   maintenanceBannerLabel: JLabel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   maintenanceToggleButton: JToggleButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   userLabel: JLabel [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ BaseFrame(title: String)</TD></TR>
+<TR><TD ALIGN="LEFT" >- currentMaintenanceFlag(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >- initHeader()</TD></TR>
+<TR><TD ALIGN="LEFT" >- isCurrentUserAdmin(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >- onLogoutClicked()</TD></TR>
+<TR><TD ALIGN="LEFT" >- onToggleClicked()</TD></TR>
+<TR><TD ALIGN="LEFT" >+ refreshBanner()</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+InstructorDashboard1309028796[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)InstructorDashboard</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ InstructorDashboard()</TD></TR>
+<TR><TD ALIGN="LEFT" >- initUi()</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+InstructorGradeEntryPanel1309028796[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)InstructorGradeEntryPanel</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   addUpdateBtn: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   componentField: JComboBox&lt;String&gt; [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   computeFinalBtn: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   enrollmentIdField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   exportGradesBtn: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   gradeApi: GradeApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   instructorApi: InstructorApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   refreshRosterBtn: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   refreshSectionsBtn: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   removeBtn: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   rosterModel: DefaultTableModel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   rosterStatusLabel: JLabel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   rosterTable: JTable [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   saveScoreButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   scoreField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   sectionCombo: JComboBox&lt;Section&gt; [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   sectionSummaryLabel: JLabel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   sectionWeights: Map&lt;String, Map&lt;String, Double&gt;&gt; [0..*]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   totalWeightLabel: JLabel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   weightComponentField: JComboBox&lt;String&gt; [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   weightModel: DefaultTableModel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   weightPercentField: JTextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   weightTable: JTable [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ InstructorGradeEntryPanel()</TD></TR>
+<TR><TD ALIGN="LEFT" >- addOrUpdateComponentWeight()</TD></TR>
+<TR><TD ALIGN="LEFT" >- clearWeightsTable()</TD></TR>
+<TR><TD ALIGN="LEFT" >- escapeCsv(s: String): String</TD></TR>
+<TR><TD ALIGN="LEFT" >- exportGrades()</TD></TR>
+<TR><TD ALIGN="LEFT" >- getSelectedSectionId(): String</TD></TR>
+<TR><TD ALIGN="LEFT" >- loadRosterForSection(sectionId: String)</TD></TR>
+<TR><TD ALIGN="LEFT" >- loadSections()</TD></TR>
+<TR><TD ALIGN="LEFT" >- onSectionChanged()</TD></TR>
+<TR><TD ALIGN="LEFT" >- populateEnrollmentFromSelection()</TD></TR>
+<TR><TD ALIGN="LEFT" >- removeSelectedWeightRow()</TD></TR>
+<TR><TD ALIGN="LEFT" >- saveScore()</TD></TR>
+<TR><TD ALIGN="LEFT" >- setFinalForEnrollment()</TD></TR>
+<TR><TD ALIGN="LEFT" >- setUiEnabled(enabled: boolean)</TD></TR>
+<TR><TD ALIGN="LEFT" >- storeWeightsForSection(sectionId: String)</TD></TR>
+<TR><TD ALIGN="LEFT" >- studentName(enrollment: Enrollment): String</TD></TR>
+<TR><TD ALIGN="LEFT" >- studentRoll(enrollment: Enrollment): String</TD></TR>
+<TR><TD ALIGN="LEFT" >- updateTotalWeightLabel()</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+InstructorSectionsPanel1309028796[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)InstructorSectionsPanel</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   instructorApi: InstructorApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   refreshButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   sectionsTable: JTable [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   sectionsTableModel: DefaultTableModel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   summaryLabel: JLabel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   viewDetailsButton: JButton [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ InstructorSectionsPanel()</TD></TR>
+<TR><TD ALIGN="LEFT" >- createFooter(): JPanel</TD></TR>
+<TR><TD ALIGN="LEFT" >- createTable(): JTable</TD></TR>
+<TR><TD ALIGN="LEFT" >- createTableModel(): DefaultTableModel</TD></TR>
+<TR><TD ALIGN="LEFT" >- initHeader()</TD></TR>
+<TR><TD ALIGN="LEFT" >- loadSections()</TD></TR>
+<TR><TD ALIGN="LEFT" >- openSelectedSectionDetails()</TD></TR>
+<TR><TD ALIGN="LEFT" >- safe(val: String): String</TD></TR>
+<TR><TD ALIGN="LEFT" >- updateUiEnabled(flag: boolean)</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+InstructorStatsPanel1309028796[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)InstructorStatsPanel</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   avgLabel: JLabel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   countLabel: JLabel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   exportStatsButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   instructorApi: InstructorApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   refreshSectionsButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   sectionComboBox: JComboBox&lt;Section&gt; [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   summaryLabel: JLabel [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ InstructorStatsPanel()</TD></TR>
+<TR><TD ALIGN="LEFT" >- clearStats()</TD></TR>
+<TR><TD ALIGN="LEFT" >- escapeCsv(s: String): String</TD></TR>
+<TR><TD ALIGN="LEFT" >- exportStats()</TD></TR>
+<TR><TD ALIGN="LEFT" >- formatDouble(value: double): String</TD></TR>
+<TR><TD ALIGN="LEFT" >- loadSections()</TD></TR>
+<TR><TD ALIGN="LEFT" >- loadStatsForSelectedSection()</TD></TR>
+<TR><TD ALIGN="LEFT" >- updateUiEnabled(enabled: boolean)</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+LoginFrame1421475321[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)LoginFrame</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   authApi: AuthApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   loginButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   messageLabel: JLabel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   passwordField: JPasswordField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   usernameField: JTextField [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ LoginFrame()</TD></TR>
+<TR><TD ALIGN="LEFT" >- clearMessage()</TD></TR>
+<TR><TD ALIGN="LEFT" >- doLogin()</TD></TR>
+<TR><TD ALIGN="LEFT" >- enableLoginUI()</TD></TR>
+<TR><TD ALIGN="LEFT" >- initComponents()</TD></TR>
+<TR><TD ALIGN="LEFT" >- openDashboard(role: String)</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+MainApp1793183795[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)MainApp</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ main(args: String[])</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+NotificationPanel186666358[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)NotificationPanel</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ NotificationPanel()</TD></TR>
+<TR><TD ALIGN="LEFT" >- createNotificationItem(text: String): JPanel</TD></TR>
+<TR><TD ALIGN="LEFT" >- getDummyNotifications(): List&lt;String&gt;</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+SessionContext2088931709[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)SessionContext</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ clear()</TD></TR>
+<TR><TD ALIGN="LEFT" >+ getCurrentRole(): String</TD></TR>
+<TR><TD ALIGN="LEFT" >+ getCurrentUser(): UserAccount</TD></TR>
+<TR><TD ALIGN="LEFT" >+ isAdmin(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >+ isInstructor(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >+ isLoggedIn(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >+ isStudent(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >+ setCurrentUser(userAccount: UserAccount)</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+StudentCatalogPanel26276484[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)StudentCatalogPanel</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   catalogApi: CatalogApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   model: DefaultTableModel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   refreshButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   registerButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   statusLabel: JLabel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   studentApi: StudentApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   table: JTable [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ StudentCatalogPanel()</TD></TR>
+<TR><TD ALIGN="LEFT" >- buildSeatsText(s: Section): String</TD></TR>
+<TR><TD ALIGN="LEFT" >- refreshCatalogData()</TD></TR>
+<TR><TD ALIGN="LEFT" >- registerSelected()</TD></TR>
+<TR><TD ALIGN="LEFT" >- setUiEnabled(enabled: boolean)</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+StudentDashboard26276484[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)StudentDashboard</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ StudentDashboard()</TD></TR>
+<TR><TD ALIGN="LEFT" >- initUi()</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+StudentGradesPanel26276484[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)StudentGradesPanel</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   exportButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   gradeApi: GradeApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   gradesTable: JTable [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   refreshButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   statusLabel: JLabel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   studentApi: StudentApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   tableModel: GradesTableModel [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ StudentGradesPanel()</TD></TR>
+<TR><TD ALIGN="LEFT" >- escapeCsv(s: String): String</TD></TR>
+<TR><TD ALIGN="LEFT" >- exportToCsv()</TD></TR>
+<TR><TD ALIGN="LEFT" >- refreshGrades()</TD></TR>
+<TR><TD ALIGN="LEFT" >- setUiEnabled(enabled: boolean)</TD></TR>
+<TR><TD ALIGN="LEFT" >- transformGrades(courseCode: String, courseTitle: String, components: List&lt;Grade&gt;): StudentCourseGrade</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+StudentRegistrationsPanel26276484[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)StudentRegistrationsPanel</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   dropButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   model: DefaultTableModel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   refreshButton: JButton [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   statusLabel: JLabel [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   studentApi: StudentApi [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   table: JTable [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ StudentRegistrationsPanel()</TD></TR>
+<TR><TD ALIGN="LEFT" >- dropSelected()</TD></TR>
+<TR><TD ALIGN="LEFT" >- refreshData()</TD></TR>
+<TR><TD ALIGN="LEFT" >- setUiEnabled(enabled: boolean)</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+UserAccount1633510689[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)UserAccount</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   role: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   status: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   userId: Long [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   username: String [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ UserAccount()</TD></TR>
+<TR><TD ALIGN="LEFT" >+ UserAccount(userId: Long, username: String, role: String)</TD></TR>
+<TR><TD ALIGN="LEFT" >+ UserAccount(userId: Long, username: String, role: String, status: String)</TD></TR>
+<TR><TD ALIGN="LEFT" >+ getRole(): String</TD></TR>
+<TR><TD ALIGN="LEFT" >+ getStatus(): String</TD></TR>
+<TR><TD ALIGN="LEFT" >+ getUserId(): Long</TD></TR>
+<TR><TD ALIGN="LEFT" >+ getUsername(): String</TD></TR>
+<TR><TD ALIGN="LEFT" >+ isActive(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >+ isAdmin(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >+ isInstructor(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >+ isStudent(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >+ setRole(role: String)</TD></TR>
+<TR><TD ALIGN="LEFT" >+ setStatus(status: String)</TD></TR>
+<TR><TD ALIGN="LEFT" >+ setUserId(userId: Long)</TD></TR>
+<TR><TD ALIGN="LEFT" >+ setUsername(username: String)</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+} 
+} 
+
+'edges    
+AdminDashboard1116575024 -> AdminAssignInstructorPanel1116575024[label="initUi() -> AdminAssignInstructorPanel()"];
+AdminDashboard1116575024 -> AdminCoursesPanel1116575024[label="initUi() -> AdminCoursesPanel()"];
+AdminDashboard1116575024 -> AdminMaintenancePanel1116575024[label="initUi() -> AdminMaintenancePanel()"];
+AdminDashboard1116575024 -> AdminSectionsPanel1116575024[label="initUi() -> AdminSectionsPanel()"];
+AdminDashboard1116575024 -> AdminUsersPanel1116575024[label="initUi() -> AdminUsersPanel()"];
+AuthApi1946454103 -> AuthService2088931709[label="authService
+[0..1]"];
+AuthApi1946454103 -> SessionContext2088931709[label="changePassword() -> getCurrentUser()"];
+AuthApi1946454103 -> UserAccount1633510689[label="changePassword() -> getUserId()"];
+BaseFrame186666358 -> AdminDashboard1116575024[arrowhead=none, arrowtail=empty, dir=both];
+BaseFrame186666358 -> InstructorDashboard1309028796[arrowhead=none, arrowtail=empty, dir=both];
+BaseFrame186666358 -> StudentDashboard26276484[arrowhead=none, arrowtail=empty, dir=both];
+InstructorDashboard1309028796 -> InstructorGradeEntryPanel1309028796[label="initUi() -> InstructorGradeEntryPanel()"];
+InstructorDashboard1309028796 -> InstructorSectionsPanel1309028796[label="initUi() -> InstructorSectionsPanel()"];
+InstructorDashboard1309028796 -> InstructorStatsPanel1309028796[label="initUi() -> InstructorStatsPanel()"];
+InstructorDashboard1309028796 -> NotificationPanel186666358[label="initUi() -> NotificationPanel()"];
+LoginFrame1421475321 -> AdminDashboard1116575024[label="openDashboard() -> AdminDashboard()"];
+LoginFrame1421475321 -> AuthApi1946454103[label="authApi
+[0..1]"];
+LoginFrame1421475321 -> InstructorDashboard1309028796[label="openDashboard() -> InstructorDashboard()"];
+LoginFrame1421475321 -> StudentDashboard26276484[label="openDashboard() -> StudentDashboard()"];
+MainApp1793183795 -> LoginFrame1421475321[label="main() -> LoginFrame()"];
+StudentDashboard26276484 -> NotificationPanel186666358[label="initUi() -> NotificationPanel()"];
+StudentDashboard26276484 -> SessionContext2088931709[label="initUi() -> getCurrentUser()"];
+StudentDashboard26276484 -> StudentCatalogPanel26276484[label="initUi() -> StudentCatalogPanel()"];
+StudentDashboard26276484 -> StudentGradesPanel26276484[label="initUi() -> StudentGradesPanel()"];
+StudentDashboard26276484 -> StudentRegistrationsPanel26276484[label="initUi() -> StudentRegistrationsPanel()"];
+    
+}
+@enduml
