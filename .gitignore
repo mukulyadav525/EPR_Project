@@ -50,3 +50,4 @@ src/main/resources/db.properties
 *.tar.gz
 *.rar
 Video/ERP_Video_Final.mov
+Video/
